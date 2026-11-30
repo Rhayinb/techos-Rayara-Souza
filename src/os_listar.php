@@ -1,0 +1,76 @@
+<?php
+require_once 'conexao.php';
+
+try {
+    $sql = "SELECT os.id, os.defeito_relatado, os.laudo_tecnico, os.status, os.valor_servico, os.data_abertura, 
+                   c.nome AS cliente_nome, 
+                   e.tipo AS eq_tipo, e.marca AS eq_marca, e.modelo AS eq_modelo 
+            FROM ordens_servico os
+            JOIN clientes c ON os.cliente_id = c.id
+            JOIN equipamentos e ON os.equipamento_id = e.id
+            ORDER BY os.id DESC";
+    $stmt = $conn->query($sql);
+    $ordens = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $erro = "Erro ao buscar Ordens de Serviço: " . $e->getMessage();
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>TechOS - Lista de Ordens de Serviço</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h2>Lista de Ordens de Serviço (OS)</h2>
+
+    <?php if (isset($erro)): ?>
+        <p style="color: red;"><?php echo $erro; ?></p>
+    <?php endif; ?>
+
+    <p>
+        <a href="os_cadastrar.php">Abrir Nova OS</a> | 
+        <a href="equipamento_listar.php">Listar Equipamentos</a> | 
+        <a href="cliente_listar.php">Listar Clientes</a> | 
+        <a href="index.html">Voltar ao Início</a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID OS</th>
+                <th>Cliente</th>
+                <th>Equipamento</th>
+                <th>Defeito Relatado</th>
+                <th>Status</th>
+                <th>Valor (R$)</th>
+                <th>Data de Abertura</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!empty($ordens)): ?>
+                <?php foreach ($ordens as $os): ?>
+                    <tr>
+                        <td><?php echo htmlspecialchars($os['id']); ?></td>
+                        <td><?php echo htmlspecialchars($os['cliente_nome']); ?></td>
+                        <td><?php echo htmlspecialchars($os['eq_tipo'] . ' ' . $os['eq_marca'] . ' ' . $os['eq_modelo']); ?></td>
+                        <td><?php echo htmlspecialchars($os['defeito_relatado']); ?></td>
+                        <td><?php echo htmlspecialchars($os['status']); ?></td>
+                        <td><?php echo number_format($os['valor_servico'], 2, ',', '.'); ?></td>
+                        <td><?php echo htmlspecialchars($os['data_abertura']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="7" style="text-align: center;">Nenhuma Ordem de Serviço registrada até o momento.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</body>
+</html>
