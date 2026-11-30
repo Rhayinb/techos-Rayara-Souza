@@ -1,4 +1,5 @@
 <?php
+require_once 'verificar.php';
 require_once 'conexao.php';
 
 try {
@@ -50,6 +51,7 @@ try {
                 <th>Status</th>
                 <th>Valor (R$)</th>
                 <th>Data de Abertura</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -63,11 +65,14 @@ try {
                         <td><?php echo htmlspecialchars($os['status']); ?></td>
                         <td><?php echo number_format($os['valor_servico'], 2, ',', '.'); ?></td>
                         <td><?php echo htmlspecialchars($os['data_abertura']); ?></td>
+                        <td>
+                            <a href="os_editar.php?id=<?php echo $os['id']; ?>">Editar</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="7" style="text-align: center;">Nenhuma Ordem de Serviço registrada até o momento.</td>
+                    <td colspan="8" style="text-align: center;">Nenhuma Ordem de Serviço registrada até o momento.</td>
                 </tr>
             <?php endif; ?>
         </tbody>
