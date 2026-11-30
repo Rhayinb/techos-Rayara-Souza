@@ -5,7 +5,6 @@ $mensagem = "";
 $clientes = [];
 $equipamentos = [];
 
-// Busca clientes e equipamentos para os selects do formulário
 try {
     $stmtClientes = $conn->query("SELECT id, nome FROM clientes ORDER BY nome ASC");
     $clientes = $stmtClientes->fetchAll(PDO::FETCH_ASSOC);
@@ -20,16 +19,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $cliente_id = $_POST['cliente_id'] ?? '';
     $equipamento_id = $_POST['equipamento_id'] ?? '';
     $defeito_relatado = trim($_POST['defeito_relatado'] ?? '');
+    $valor_servico = floatval($_POST['valor_servico'] ?? 0.00);
 
     if (!empty($cliente_id) && !empty($equipamento_id) && !empty($defeito_relatado)) {
         try {
-            $sql = "INSERT INTO ordens_servico (cliente_id, equipamento_id, defeito_relatado, status) 
-                    VALUES (:cliente_id, :equipamento_id, :defeito_relatado, 'Aberta')";
+            $sql = "INSERT INTO ordens_servico (cliente_id, equipamento_id, defeito_relatado, valor_servico, status) 
+                    VALUES (:cliente_id, :equipamento_id, :defeito_relatado, :valor_servico, 'Aberta')";
             $stmt = $conn->prepare($sql);
             $stmt->execute([
                 ':cliente_id' => $cliente_id,
                 ':equipamento_id' => $equipamento_id,
-                ':defeito_relatado' => $defeito_relatado
+                ':defeito_relatado' => $defeito_relatado,
+                ':valor_servico' => $valor_servico
             ]);
             $mensagem = "Ordem de Serviço aberta com sucesso!";
         } catch (PDOException $e) {
@@ -72,11 +73,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <label>Defeito Relatado:</label><br>
         <textarea name="defeito_relatado" rows="4" cols="40" required></textarea><br><br>
 
+        <label>Valor do Serviço (R$):</label><br>
+        <input type="number" step="0.01" name="valor_servico" value="0.00" required><br><br>
+
         <button type="submit">Abrir Ordem de Serviço</button>
     </form>
     <br>
     <p>
-        <a href="equipamento_listar.php">Listar Equipamentos</a> | 
+        <a href="os_listar.php">Listar Ordens de Serviço</a> | 
         <a href="index.html">Voltar ao Início</a>
     </p>
 </body>
