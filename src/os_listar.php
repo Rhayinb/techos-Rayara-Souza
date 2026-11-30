@@ -34,6 +34,10 @@ try {
         <p style="color: red;"><?php echo $erro; ?></p>
     <?php endif; ?>
 
+    <?php if (isset($_GET['erro'])): ?>
+        <p style="color: red;">Não foi possível excluir a Ordem de Serviço.</p>
+    <?php endif; ?>
+
     <p>
         <a href="os_cadastrar.php">Abrir Nova OS</a> | 
         <a href="equipamento_listar.php">Listar Equipamentos</a> | 
@@ -66,7 +70,12 @@ try {
                         <td><?php echo number_format($os['valor_servico'], 2, ',', '.'); ?></td>
                         <td><?php echo htmlspecialchars($os['data_abertura']); ?></td>
                         <td>
-                            <a href="os_editar.php?id=<?php echo $os['id']; ?>">Editar</a>
+                            <a href="os_editar.php?id=<?php echo $os['id']; ?>">Editar</a> | 
+                            <a href="os_excluir.php?id=<?php echo $os['id']; ?>" 
+                               style="color: red;" 
+                               onclick="return confirm('Tem certeza que deseja excluir a Ordem de Serviço #<?php echo $os['id']; ?>?');">
+                               Excluir
+                            </a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
