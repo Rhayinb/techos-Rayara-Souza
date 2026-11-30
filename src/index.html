@@ -2,9 +2,30 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>TechOS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechOS - Painel de Controle</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; }
+        .menu { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .menu a { padding: 12px 20px; background-color: #0056b3; color: white; text-decoration: none; border-radius: 5px; text-align: center; font-weight: bold; transition: background 0.3s; }
+        .menu a:hover { background-color: #003d82; }
+    </style>
 </head>
 <body>
-    <h1>TechOS - Sistema de Gest�o</h1>
+    <div class="container">
+        <h1>TechOS - Sistema de Gestão de Ordens de Serviço</h1>
+        <p>Bem-vindo ao painel administrativo. Escolha uma das opções abaixo para gerenciar o sistema:</p>
+        
+        <div class="menu">
+            <a href="cliente_cadastrar.php">Cadastrar Novo Cliente</a>
+            <a href="cliente_listar.php">Listar Clientes Cadastrados</a>
+            <a href="equipamento_cadastrar.php">Cadastrar Novo Equipamento</a>
+            <a href="equipamento_listar.php">Listar Equipamentos Cadastrados</a>
+            <a href="os_cadastrar.php">Abrir Nova Ordem de Serviço (OS)</a>
+            <a href="os_listar.php">Listar Ordens de Serviço</a>
+        </div>
+    </div>
 </body>
 </html>
