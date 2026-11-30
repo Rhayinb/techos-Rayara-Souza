@@ -70,6 +70,7 @@ try {
                         <td><?php echo number_format($os['valor_servico'], 2, ',', '.'); ?></td>
                         <td><?php echo htmlspecialchars($os['data_abertura']); ?></td>
                         <td>
+                            <a href="os_detalhes.php?id=<?php echo $os['id']; ?>">Ver</a> | 
                             <a href="os_editar.php?id=<?php echo $os['id']; ?>">Editar</a> | 
                             <a href="os_excluir.php?id=<?php echo $os['id']; ?>" 
                                style="color: red;" 
