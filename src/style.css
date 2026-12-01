@@ -1,48 +1,52 @@
-/* Importação de fontes modernas */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+/* Importação de fonte moderna do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --gradient-bg: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-  --neon-pink: #ff007f;
-  --neon-purple: #7928ca;
-  --neon-cyan: #00dfd8;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --text-color: #2d1b4e;
+  --primary-color: #4f46e5; /* Roxo moderno / Indigo */
+  --primary-hover: #4338ca;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  /* Fundo com gradiente animado e super colorido */
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
   color: var(--text-color);
   margin: 0;
   padding: 20px;
-  min-height: 100vh;
 }
 
-/* Animação suave do fundo */
-@keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Estilização padrão para tabelas, formulários e botões */
+button, .btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-/* Cards com efeito de vidro (Glassmorphism) e movimento ao passar o mouse */
+button:hover, .btn:hover {
+  background-color: var(--primary-hover);
+}
+
+input, select, textarea {
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
 .card, form, .container {
   background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
-
-.card:hover, form:hover {
-  transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 15px 35px rgba(255, 0, 127, 0.25);
-}
-
-/* Botões super cham
