@@ -2,11 +2,59 @@ openapi: 3.0.0
 info:
   title: TechOS API
   version: 1.0.0
-  description: Documentação dos endpoints do sistema TechOS
+  description: Documentação oficial dos endpoints do sistema TechOS (Banca Final - Perfil P3)
+servers:
+  - url: http://localhost:8080/techos-Rayara-Souza
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
 paths:
   /api/os:
     get:
       summary: Lista todas as Ordens de Serviço
+      security:
+        - BearerAuth: []
       responses:
         '200':
-          description: Lista retornada com sucesso
+          description: Lista de ordens de serviço retornada com sucesso
+        '401':
+          description: Não autorizado (Token JWT ausente ou inválido)
+    post:
+      summary: Criar uma nova Ordem de Serviço
+      description: Regista uma nova OS associada a um cliente e equipamento no sistema.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - cliente_id
+                - equipamento
+                - defeito
+              properties:
+                cliente_id:
+                  type: integer
+                  example: 1
+                equipamento:
+                  type: string
+                  example: "Notebook Dell"
+                defeito:
+                  type: string
+                  example: "Não liga / Tela preta"
+                preco:
+                  type: number
+                  format: float
+                  example: 150.00
+      responses:
+        '201':
+          description: Ordem de Serviço criada com sucesso
+        '401':
+          description: Não autorizado (Token JWT em falta ou inválido)
+        '400':
+          description: Dados inválidos ou incompletos
